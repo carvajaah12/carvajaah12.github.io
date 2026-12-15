@@ -5,24 +5,26 @@
 <body><main>
 <nav><a href="/">Home</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a></nav>
 <h1>Privacy Policy</h1>
-<p class="muted">Effective December 15, 2026</p>
+<p class="muted">Effective December 15, 2026 (updated the same day to cover uploading and scheduling)</p>
 <p>This policy describes how AI Media Studio ("the app") accesses, uses, stores and shares Google user data. The app is a private tool operated by its developer for YouTube channels the developer owns or manages. It is not offered to the public.</p>
 
 <h2>1. Data the app accesses</h2>
-<p>When the channel owner authorizes the app, Google grants these read-only permissions:</p>
+<p>When the channel owner authorizes the app, Google grants these permissions:</p>
 <ul>
 <li><code>youtube.readonly</code>: channel and video information, including titles, descriptions, tags, publish dates, scheduled publish times, privacy status, durations, and public view, like and comment counts.</li>
 <li><code>yt-analytics.readonly</code>: YouTube Analytics and YouTube Reporting data for the authorized channel, such as views, watch time, average view duration, audience retention, subscribers gained and lost, traffic sources, devices, and audience geography and age/gender in aggregated, anonymous form.</li>
+<li><code>youtube.upload</code>: uploading new videos that the developer produced to the authorized channel, with their title, description, tags, category, language, altered-or-synthetic-content disclosure and thumbnail, as private videos with a scheduled publish time. Uploading uses its own authorization, separate from the read-only one.</li>
 </ul>
-<p>The app does not request or receive email messages, contacts, passwords, payment information, or revenue data, and it cannot see who individual viewers are. It cannot upload, modify, delete or comment on any content.</p>
+<p>The app does not request or receive email messages, contacts, passwords, payment information, or revenue data, and it cannot see who individual viewers are. It cannot modify, delete or comment on existing content.</p>
 
 <h2>2. How the data is used</h2>
-<p>The data is used only to create reports about the authorized channel's performance, which the developer uses to plan and improve that channel's videos. It is not used for advertising, is not sold, and is not used to build profiles of individual people.</p>
+<p>The data is used only to create reports about the authorized channel's performance, which the developer uses to plan and improve that channel's videos, and to publish the developer's own videos: checking that an upload goes to the right channel, that the same video is not uploaded twice, and when it should go public. It is not used for advertising, is not sold, and is not used to build profiles of individual people.</p>
 
 <h2>3. How the data is stored and protected</h2>
 <ul>
-<li>The authorization (an OAuth refresh token) is stored as an encrypted secret in a private GitHub repository that only the developer can access. It is never published, written to logs, or stored on this website.</li>
+<li>The authorizations (OAuth refresh tokens) are stored as encrypted secrets in a private GitHub repository that only the developer can access. They are never published, written to logs, or stored on this website.</li>
 <li>Reports are stored as files in a private GitHub repository that only the developer, and tools working on the developer's behalf, can access.</li>
+<li>Videos waiting to be uploaded are held briefly in the developer's private GitHub repositories and removed after upload. A log of uploads (video id, title, upload and scheduled publish times) is kept in the private repository that holds the authorizations.</li>
 <li>Nothing about the channels or their analytics is published on this website.</li>
 </ul>
 
@@ -30,7 +32,7 @@
 <p>The data is not sold, rented or shared with third parties for their own use. It is processed only by service providers that run the developer's own tools: GitHub (storage and automation) and the AI assistant the developer uses to plan videos (currently Anthropic's Claude), which reads the reports within the developer's own account. The data may be disclosed if required by law.</p>
 
 <h2>5. Retention and deletion</h2>
-<p>Reports are kept only as long as they are useful for planning the channel's videos. If the authorization is revoked, the app stops accessing the channel immediately, and the stored authorization and reports for that channel are deleted within 30 days.</p>
+<p>Reports are kept only as long as they are useful for planning the channel's videos. If the authorization is revoked, the app stops accessing the channel immediately, and the stored authorizations, reports and upload log for that channel are deleted within 30 days. Videos already on YouTube stay under the channel owner's control in YouTube Studio.</p>
 
 <h2>6. Your choices and how to revoke access</h2>
 <p>The channel owner can revoke the app's access at any time on the <a href="https://myaccount.google.com/connections">Google Account third-party connections page</a> (also reachable from <a href="https://security.google.com/settings/security/permissions">Google security settings</a>).</p>
